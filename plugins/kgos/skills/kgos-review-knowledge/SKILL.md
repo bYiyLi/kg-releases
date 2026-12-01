@@ -2,7 +2,7 @@
 name: kgos-review-knowledge
 description: 在用户要求审核 KG OS 中已保存的知识质量时使用；按质量规范检查知识内容及明确关联，交付问题、依据、影响和无法确认事项。只读，不提供修改方案；知识整理保存和本体审核由对应技能负责。
 metadata:
-  version: "0.3.23"
+  version: "0.3.24"
 ---
 
 # KG OS 知识审核
@@ -13,7 +13,7 @@ metadata:
 
 沿用已明确的实例、分支、知识对象和覆盖要求；只有仍未确定且会改变读取范围的事项才询问，不自行换实例或扩大范围。用户要求完整审核时，不能自行改成抽样。
 
-通过 `kgos_docs` 读取当前连接的文档索引与 `serverInfo.version`，加载 `guides/reading.md`、`sdk/evolution/get.md`、`sdk/ontology/read.md` 和 `sdk/object/readText.md`，按所用方法读取请求类型文档。同连接、同版本且完整的已读文档可复用。
+通过 `kgos_docs` 直接读取 `guides/reading.md`、`sdk/evolution/get.md`、`sdk/ontology/read.md`、`sdk/object/readText.md` 及 `serverInfo.version`，按所用方法补读所需类型。复用同连接、同版本且完整的已读文档；路径未知才读目录。
 
 检查每次 KG OS 返回的 `code`；仅 `code=ok` 表示该次调用成功。其他返回保留错误信息并记录受影响范围，不能当作空集合或已读完。
 
@@ -31,7 +31,7 @@ metadata:
 
 必要信息可以位于正文、属性或明确且可读取的关联中，不要求每个节点重复保存。用途用于判断什么内容必要；不把回答使用问题设为统一前置步骤，也不要求知识满足它没有承诺的用途。
 
-对每个适用项目保留实际检查结果与证据位置；同组存在不同结果时分别说明，不用一个总分或单一标签掩盖缺口。
+逐项保留检查结果与证据位置；同组不同结果分开报告，不用总分或单一标签掩盖缺口。
 
 ## 3. 核实问题与判断边界
 
